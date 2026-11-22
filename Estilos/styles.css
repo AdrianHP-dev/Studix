@@ -1424,18 +1424,76 @@ header{
 }
 
 .boton-nivel{
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 92px;
     height: 92px;
+    padding: 0;
+    line-height: 1;
     color: white;
     font: inherit;
     font-size: 26px;
     font-weight: bold;
+    text-align: center;
+    text-decoration: none;
     background: linear-gradient(145deg, #5721a6, #312047);
     border: 2px solid var(--quaternary-color);
     border-radius: 50%;
     box-shadow: 0 4px 15px rgba(153, 0, 255, 0.25);
     cursor: pointer;
     transition: transform 160ms ease, filter 160ms ease;
+}
+
+.boton-nivel.bloqueado{
+    color: #aaa6b2;
+    background: #2b2833;
+    border-color: #69636f;
+    box-shadow: none;
+    filter: grayscale(.55);
+    cursor: not-allowed;
+    opacity: .72;
+}
+
+.boton-nivel.bloqueado:hover,
+.boton-nivel.bloqueado:focus-visible{
+    transform: none;
+    filter: grayscale(.55);
+    outline: none;
+}
+
+.aviso-completado{
+    color: #ffd1e7;
+    border: 1px solid #ff469d;
+    background: #4b2638;
+    font-weight: bold;
+}
+
+.revision-errores{
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.revision-errores h3{
+    margin: 6px 0 0;
+}
+
+.error-ejercicio{
+    padding: 14px;
+    background: #312f39;
+    border: 1px solid #7825EA;
+    border-left: 4px solid #ff469d;
+    border-radius: 10px;
+}
+
+.error-ejercicio p{
+    margin: 8px 0 0;
+}
+
+.seccion-bloqueada .cuadricula-niveles{
+    opacity: .82;
 }
 
 .boton-nivel:hover,
@@ -1457,6 +1515,261 @@ header{
     border: 1px solid #9a6cff;
     border-radius: 10px;
     box-shadow: 0 4px 15px rgba(153, 0, 255, 0.3);
+}
+
+.rutas-matematicas{
+    display: grid;
+    gap: 24px;
+}
+
+.boton-modo-prueba{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 0 20px;
+    padding: 10px 16px;
+    color: white;
+    font-weight: bold;
+    background: #474550;
+    border: 1px solid #9a6cff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.boton-modo-prueba[aria-pressed="true"]{
+    background: #1f7654;
+    border-color: #69d6a5;
+}
+
+.seccion-ruta{
+    scroll-margin-top: 24px;
+}
+
+.encabezado-ruta{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.numero-seccion{
+    color: var(--quaternary-color);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.encabezado-ruta h2{
+    margin: 4px 0 0;
+}
+
+.progreso-seccion{
+    color: #c9c6d2;
+    white-space: nowrap;
+}
+
+.etiqueta-siguiente-seccion{
+    margin: 26px 0 8px;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, rgba(120,37,234,.32), rgba(255,70,157,.12));
+    border: 1px solid #7825EA;
+    border-radius: 14px;
+}
+
+.etiqueta-siguiente-seccion strong{
+    display: block;
+    color: #ffd1e7;
+    margin-bottom: 4px;
+}
+
+.boton-nivel.completado{
+    background: linear-gradient(145deg, #2eaf78, #176648);
+    border-color: #69d6a5;
+}
+
+.boton-nivel.examen{
+    border-radius: 22%;
+}
+
+.pagina-nivel{
+    min-height: 100vh;
+    padding: 32px 20px 48px;
+    box-sizing: border-box;
+}
+
+.contenido-nivel{
+    width: min(100% - 24px, 820px);
+    margin: 0 auto;
+    padding: 28px;
+    background-color: #312F39;
+    border: 1px solid var(--secondary-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(201, 30, 178, 0.12);
+}
+
+.barra-nivel{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.barra-nivel a{
+    color: white;
+    text-decoration: none;
+}
+
+.temporizador{
+    min-width: 110px;
+    padding: 10px 14px;
+    text-align: center;
+    font-weight: bold;
+    background: #474550;
+    border: 1px solid #7825EA;
+    border-radius: 999px;
+}
+
+.explicacion-nivel,
+.panel-ejercicio,
+.pregunta-examen{
+    box-sizing: border-box;
+    min-inline-size: 0;
+    width: 100%;
+    padding: 18px;
+    margin: 14px 0;
+    background: #474550;
+    border: 1px solid #5a5664;
+    border-radius: 12px;
+}
+
+.pregunta-examen{
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.pregunta-examen h3{
+    max-width: 100%;
+    margin: 0 0 10px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.opciones-examen{
+    min-width: 0;
+}
+
+.opcion-examen{
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.opcion-examen input{
+    flex: 0 0 auto;
+    margin-top: 4px;
+}
+
+.aviso-examen{
+    color: #ffd1e7;
+    font-weight: bold;
+}
+
+.boton-volver-ruta{
+    width: fit-content;
+    text-decoration: none;
+}
+
+.premio-nivel{
+    margin: 16px 0 4px;
+    padding: 12px;
+    color: #dfffea;
+    background: #1f7654;
+    border: 1px solid #69d6a5;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.explicacion-nivel h3,
+.panel-ejercicio h3,
+.pregunta-examen h3{
+    margin-top: 0;
+}
+
+.lista-pasos{
+    margin: 10px 0 0;
+    padding-left: 22px;
+}
+
+.opciones-ejercicio,
+.opciones-examen{
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.opcion-ejercicio,
+.opcion-examen{
+    padding: 12px 14px;
+    color: white;
+    text-align: left;
+    background: #312F39;
+    border: 1px solid #7825EA;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.opcion-ejercicio.correcta,
+.opcion-examen.correcta{
+    background: #1f7654;
+    border-color: #69d6a5;
+}
+
+.opcion-ejercicio.incorrecta,
+.opcion-examen.incorrecta{
+    background: #7a2947;
+    border-color: #ff469d;
+}
+
+.resultado-nivel,
+.resultado-examen{
+    margin-top: 18px;
+    padding: 16px;
+    background: #27232f;
+    border-radius: 12px;
+}
+
+.boton-accion{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 10px 16px;
+    color: white;
+    font-weight: bold;
+    background: var(--tertiary-color);
+    border: 1px solid #9a6cff;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px){
+    .encabezado-ruta,
+    .barra-nivel{
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 
 .volver-semestres:hover{
